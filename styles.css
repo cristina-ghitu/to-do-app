@@ -21,6 +21,7 @@ main {
 }
 
 #task-title,
+.task-edit input,
 button {
   border: 1px solid #956471;
   border-radius: 0.375rem;
@@ -28,7 +29,8 @@ button {
   font: inherit;
 }
 
-#task-title {
+#task-title,
+.task-edit input {
   flex: 1;
   min-width: 0;
   background: #fffaf3;
@@ -64,6 +66,23 @@ li {
   align-items: baseline;
   gap: 0.5rem;
   cursor: pointer;
+}
+
+#task-list [hidden] {
+  display: none;
+}
+
+.task-edit {
+  flex-wrap: wrap;
+  margin-block-start: 0.5rem;
+}
+
+.task-edit input {
+  flex-basis: 10rem;
+}
+
+#task-list .task-edit button {
+  margin-inline-start: 0;
 }
 
 #task-list input {

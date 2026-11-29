@@ -13,15 +13,85 @@ function appendTask(task) {
   const title = document.createElement('span');
   const status = document.createElement('span');
   const deleteButton = document.createElement('button');
+  const editButton = document.createElement('button');
+  const editForm = document.createElement('form');
+  const editInput = document.createElement('input');
+  const saveButton = document.createElement('button');
+  const cancelButton = document.createElement('button');
 
   checkbox.type = 'checkbox';
   checkbox.checked = task.completed;
-  title.textContent = task.title;
   status.className = 'task-status';
   status.setAttribute('role', 'alert');
   deleteButton.type = 'button';
   deleteButton.textContent = 'Delete';
-  deleteButton.setAttribute('aria-label', `Delete task: ${task.title}`);
+  editButton.type = 'button';
+  editButton.textContent = 'Edit';
+  editButton.hidden = task.completed;
+  editForm.className = 'task-edit form-row';
+  editForm.hidden = true;
+  editInput.type = 'text';
+  editInput.setAttribute('aria-label', 'Task title');
+  saveButton.type = 'submit';
+  saveButton.textContent = 'Save';
+  cancelButton.type = 'button';
+  cancelButton.textContent = 'Cancel';
+
+  function updateTitle() {
+    title.textContent = task.title;
+    deleteButton.setAttribute('aria-label', `Delete task: ${task.title}`);
+    editButton.setAttribute('aria-label', `Edit task: ${task.title}`);
+  }
+
+  function closeEditor() {
+    editForm.hidden = true;
+    label.hidden = false;
+    editButton.hidden = false;
+    status.textContent = '';
+    editButton.focus();
+  }
+
+  updateTitle();
+
+  editButton.addEventListener('click', () => {
+    editInput.value = task.title;
+    editInput.removeAttribute('aria-invalid');
+    status.textContent = '';
+    label.hidden = true;
+    editButton.hidden = true;
+    editForm.hidden = false;
+    editInput.focus();
+  });
+
+  cancelButton.addEventListener('click', closeEditor);
+
+  editForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const newTitle = editInput.value.trim();
+
+    if (!newTitle) {
+      editInput.setAttribute('aria-invalid', 'true');
+      status.textContent = 'Enter a task title.';
+      editInput.focus();
+      return;
+    }
+
+    editInput.removeAttribute('aria-invalid');
+    if (newTitle !== task.title) {
+      const previousTitle = task.title;
+      task.title = newTitle;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(tasks));
+      } catch {
+        task.title = previousTitle;
+        status.textContent = 'The task title could not be saved.';
+        return;
+      }
+      updateTitle();
+    }
+
+    closeEditor();
+  });
 
   checkbox.addEventListener('change', () => {
     const previousStatus = task.completed;
@@ -34,6 +104,7 @@ function appendTask(task) {
       status.textContent = 'The task status could not be saved.';
       return;
     }
+    editButton.hidden = task.completed;
     status.textContent = '';
   });
 
@@ -60,7 +131,8 @@ function appendTask(task) {
   });
 
   label.append(checkbox, title);
-  item.append(label, deleteButton, status);
+  editForm.append(editInput, saveButton, cancelButton);
+  item.append(label, deleteButton, editButton, editForm, status);
   taskList.append(item);
 }
 
