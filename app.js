@@ -7,7 +7,33 @@ const tasks = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
 
 function appendTask(task) {
   const item = document.createElement('li');
-  item.textContent = task.title;
+  const label = document.createElement('label');
+  const checkbox = document.createElement('input');
+  const title = document.createElement('span');
+  const status = document.createElement('span');
+
+  checkbox.type = 'checkbox';
+  checkbox.checked = task.completed;
+  title.textContent = task.title;
+  status.className = 'task-status';
+  status.setAttribute('role', 'alert');
+
+  checkbox.addEventListener('change', () => {
+    const previousStatus = task.completed;
+    task.completed = checkbox.checked;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    } catch {
+      task.completed = previousStatus;
+      checkbox.checked = previousStatus;
+      status.textContent = 'The task status could not be saved.';
+      return;
+    }
+    status.textContent = '';
+  });
+
+  label.append(checkbox, title);
+  item.append(label, status);
   taskList.append(item);
 }
 
