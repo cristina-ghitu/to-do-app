@@ -1,0 +1,50 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #faf2e5;
+  color: #382b2b;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  border: 1px solid #956471;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #fffaf3;
+  color: inherit;
+}
+
+button {
+  background: #dda8b3;
+  color: inherit;
+  cursor: pointer;
+}
+
+#task-error {
+  color: #842c43;
+}
+
+li {
+  overflow-wrap: anywhere;
+}
