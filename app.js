@@ -3,6 +3,7 @@ const form = document.querySelector('#task-form');
 const titleInput = document.querySelector('#task-title');
 const error = document.querySelector('#task-error');
 const taskList = document.querySelector('#task-list');
+const deletionMessage = document.querySelector('#deletion-message');
 const tasks = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
 
 function appendTask(task) {
@@ -11,12 +12,16 @@ function appendTask(task) {
   const checkbox = document.createElement('input');
   const title = document.createElement('span');
   const status = document.createElement('span');
+  const deleteButton = document.createElement('button');
 
   checkbox.type = 'checkbox';
   checkbox.checked = task.completed;
   title.textContent = task.title;
   status.className = 'task-status';
   status.setAttribute('role', 'alert');
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Delete';
+  deleteButton.setAttribute('aria-label', `Delete task: ${task.title}`);
 
   checkbox.addEventListener('change', () => {
     const previousStatus = task.completed;
@@ -32,8 +37,30 @@ function appendTask(task) {
     status.textContent = '';
   });
 
+  deleteButton.addEventListener('click', () => {
+    deletionMessage.textContent = '';
+    if (!window.confirm(`Delete “${task.title}”?`)) {
+      return;
+    }
+
+    const remainingTasks = tasks.filter((entry) => entry !== task);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(remainingTasks));
+    } catch {
+      status.textContent = 'The task could not be deleted.';
+      return;
+    }
+
+    tasks.splice(tasks.indexOf(task), 1);
+    const nearbyTask = item.nextElementSibling ?? item.previousElementSibling;
+    item.remove();
+    const nextFocus = nearbyTask?.querySelector('button') ?? titleInput;
+    nextFocus.focus();
+    deletionMessage.textContent = `Deleted “${task.title}”.`;
+  });
+
   label.append(checkbox, title);
-  item.append(label, status);
+  item.append(label, deleteButton, status);
   taskList.append(item);
 }
 

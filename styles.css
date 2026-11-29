@@ -50,6 +50,15 @@ li {
   overflow-wrap: anywhere;
 }
 
+#task-list li + li {
+  margin-top: 0.5rem;
+}
+
+#task-list button {
+  margin-inline-start: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
 #task-list label {
   display: inline-flex;
   align-items: baseline;
