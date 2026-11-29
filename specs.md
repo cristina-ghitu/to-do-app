@@ -85,3 +85,35 @@ Given a task is created
 When the user press delete button
 Then the task is no longer present in the list
 And a message is displayed on the screen
+
+
+
+## User Story US-004: Edit a task
+
+As a user, 
+I want to edit my tasks
+So that I can make changes in tasks that already exist
+
+
+## Functional Requirements
+
+- FR-001: A user can edit active tasks and save changes clicking a button
+- FR-002: An edited task overwritten the previous existing task
+- FR-003: An edited task persists after the page is refreshed
+
+## Acceptance criteria
+
+AC-001: Edit a task
+
+Given the user clicks the edit button
+And the user makes changes to an existing task
+When the save button is clicked 
+Then the task is updated 
+
+
+AC-002: No changes are made
+
+Given the user clicks the edit button
+And the user makes no modification to an existing task
+When the save button is clicked 
+Then nothing is changed
